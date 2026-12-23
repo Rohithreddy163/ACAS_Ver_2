@@ -1,0 +1,144 @@
+/* Inter variable, Latin subset only (self-hosted, ~48 KB, no third-party request) */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF,
+    U+FFFD;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem; /* clear the sticky navbar */
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html,
+  body {
+    overflow-x: clip; /* no horizontal scroll, and position:sticky keeps working */
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-paper;
+  }
+  ::selection {
+    @apply bg-brand-500/30 text-ink;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-site px-5 sm:px-8;
+  }
+  .section {
+    @apply py-24 sm:py-32;
+  }
+
+  /* ── Type ── fluid, tight-tracked display sizes */
+  .display {
+    font-size: clamp(2.75rem, 1.4rem + 6.4vw, 6.5rem);
+    @apply font-semibold leading-[0.98] tracking-[-0.045em];
+  }
+  .h2 {
+    font-size: clamp(2rem, 1.3rem + 3vw, 3.75rem);
+    @apply font-semibold leading-[1.02] tracking-[-0.035em];
+  }
+  .h3 {
+    font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+    @apply font-semibold leading-tight tracking-[-0.025em];
+  }
+  .lead {
+    @apply max-w-2xl text-base leading-relaxed text-muted sm:text-lg;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-500 sm:text-xs;
+  }
+  .meta {
+    @apply text-[11px] font-medium uppercase tracking-[0.14em] text-muted;
+  }
+
+  /* ── Surfaces ── flat, matte, 1px hairlines; no blur, no glow, no shadow */
+  .card {
+    @apply rounded-2xl border border-line bg-card;
+  }
+  /* desktop hover: emerald/60 border + 2px lift (hover-capable devices only) */
+  .card-hover {
+    @apply transition-[transform,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-brand-500/60;
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    @apply inline-flex min-h-[46px] select-none items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60;
+  }
+  /* dark text on emerald ≈ 7.8:1 */
+  .btn-primary {
+    @apply btn bg-brand-500 text-paper hover:bg-brand-600;
+  }
+  .btn-outline {
+    @apply btn border border-line text-ink hover:border-brand-500/60 hover:text-brand-500;
+  }
+  .link-arrow {
+    @apply inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-ink underline decoration-line decoration-1 underline-offset-[6px] transition-colors duration-150 hover:text-brand-500 hover:decoration-brand-500;
+  }
+
+  /* ── Form ── */
+  .chip {
+    @apply inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-4 text-sm font-medium transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97];
+  }
+  .chip-off {
+    @apply border-line text-muted hover:border-muted/50 hover:text-ink;
+  }
+  .chip-on {
+    @apply border-brand-500/60 bg-brand-500/10 text-brand-500;
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium;
+  }
+  .field {
+    @apply block w-full rounded-xl border border-line bg-paper px-3.5 py-3 text-base text-ink transition-colors duration-150 placeholder:text-muted/60 hover:border-muted/40 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15;
+  }
+}
+
+/* Animated success tick — the only non-transform animation (a tiny SVG stroke). */
+@keyframes check-draw {
+  to { stroke-dashoffset: 0; }
+}
+.check-circle {
+  stroke-dasharray: 152;
+  stroke-dashoffset: 152;
+  animation: check-draw 450ms cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+.check-tick {
+  stroke-dasharray: 36;
+  stroke-dashoffset: 36;
+  animation: check-draw 250ms cubic-bezier(0.65, 0, 0.45, 1) 380ms forwards;
+}
+
+/* Framer Motion handles its own reduced-motion via <MotionConfig reducedMotion="user">;
+   this covers the CSS hover/tap transitions and the tick. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}

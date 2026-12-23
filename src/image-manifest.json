@@ -1,0 +1,97 @@
+{
+  "award-2016": {
+    "src": "/images/award-2016.webp",
+    "width": 400,
+    "height": 536
+  },
+  "award-2019": {
+    "src": "/images/award-2019.webp",
+    "width": 400,
+    "height": 516
+  },
+  "hero-home": {
+    "src": "/images/hero-home.webp",
+    "width": 1000,
+    "height": 667
+  },
+  "logo": {
+    "src": "/images/logo.webp",
+    "width": 600,
+    "height": 216
+  },
+  "logo-light": {
+    "src": "/images/logo-light.webp",
+    "width": 600,
+    "height": 216
+  },
+  "service-aircon": {
+    "src": "/images/service-aircon.webp",
+    "width": 720,
+    "height": 369
+  },
+  "service-heat-pump": {
+    "src": "/images/service-heat-pump.webp",
+    "width": 800,
+    "height": 800
+  },
+  "service-insulation": {
+    "src": "/images/service-insulation.webp",
+    "width": 800,
+    "height": 533
+  },
+  "service-lighting": {
+    "src": "/images/service-lighting.webp",
+    "width": 800,
+    "height": 800
+  },
+  "service-safety": {
+    "src": "/images/service-safety.webp",
+    "width": 800,
+    "height": 1067
+  },
+  "service-security": {
+    "src": "/images/service-security.webp",
+    "width": 800,
+    "height": 450
+  },
+  "service-solar": {
+    "src": "/images/service-solar.webp",
+    "width": 800,
+    "height": 800
+  },
+  "service-switchboard": {
+    "src": "/images/service-switchboard.webp",
+    "width": 800,
+    "height": 800
+  },
+  "team-rodney": {
+    "src": "/images/team-rodney.webp",
+    "width": 600,
+    "height": 600
+  },
+  "team-vijay": {
+    "src": "/images/team-vijay.webp",
+    "width": 600,
+    "height": 600
+  },
+  "value-compliance": {
+    "src": "/images/value-compliance.webp",
+    "width": 570,
+    "height": 380
+  },
+  "value-licensed": {
+    "src": "/images/value-licensed.webp",
+    "width": 800,
+    "height": 1200
+  },
+  "value-local": {
+    "src": "/images/value-local.webp",
+    "width": 604,
+    "height": 270
+  },
+  "value-subsidy": {
+    "src": "/images/value-subsidy.webp",
+    "width": 800,
+    "height": 800
+  }
+}
